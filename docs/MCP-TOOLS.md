@@ -187,6 +187,8 @@ Ferramentas de coleta e busca para automações, planilhas e relatórios.
 | `leads2b_get_record_detail` | v1/v2/local | Retorna detalhe normalizado de `CUSTOMER`, `LEAD`, `CONTACT` ou `OPPORTUNITY`; inclui atribuição quando disponível. |
 | `leads2b_get_lead_ops_candidates` | v1/v2/local | Retorna candidatos com dados básicos, comerciais, atribuição, duplicidades, campos ausentes e warnings. |
 
+Nas respostas dessas ferramentas, cada registro normalizado ou candidato de `OPPORTUNITY` com ID inteiro positivo válido inclui `recordUrl`. O link abre a aba de dados da oportunidade e exige acesso à conta correspondente. A rota da interface é observada e pode mudar. A montagem do link usa o ID retornado pela API e dispensa uma consulta adicional.
+
 ### Limites da busca e das oportunidades recentes
 
 `leads2b_find_records` e `leads2b_list_recent_opportunities` usam `fetchLimit` (1..500, padrão 100) como tamanho solicitado de página e `maxPages` (1..20, padrão 20) como orçamento de coleta por entidade de negócio. O padrão permite até 2.000 registros por entidade quando a API respeita o tamanho solicitado; uma coleção maior ou páginas menores podem deixar a cobertura parcial. A coleta termina antes do orçamento quando alcança o total informado ou uma página vazia válida; falhas, repetição de páginas e mudanças observadas na coleção impedem declarar cobertura completa.

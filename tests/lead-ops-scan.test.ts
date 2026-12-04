@@ -21,6 +21,8 @@ it("includes customers without tracking and later-page opportunities while prese
   };
   const result = await scanLeadOps(deps, { entities: ["CUSTOMER", "OPPORTUNITY"], createdFrom: "2026-09-08T00:00:00-03:00", pageSize: 1, maxPages: 3, includeAttribution: false });
   expect(result.candidates.map(x => x.technicalId)).toEqual(["CUSTOMER:1", "OPPORTUNITY:2"]);
+  expect(result.candidates[0].recordUrl).toBeUndefined();
+  expect(result.candidates[1].recordUrl).toBe("https://app.leads2b.com/#/manage-deal/opportunity/2?tab=data");
   expect(result.candidates[0].commercial.operationalOrigin).toBe("Manual");
   expect(result.candidates[0].attribution.firstTouchObserved).toBeUndefined();
   expect(result.coverage.sources.OPPORTUNITY?.status).toBe("complete");

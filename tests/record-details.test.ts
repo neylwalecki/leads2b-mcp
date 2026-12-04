@@ -18,8 +18,11 @@ it("reads exact IDs and unwraps native v1 detail envelopes without a list window
     expect(result.structuredContent.data.detail.technicalId).toBe(`${entity}:${id}`);
     expect(result.structuredContent.data.detail.basic.name).toBe("Example");
     if (entity === "OPPORTUNITY") {
+      expect(result.structuredContent.data.detail.recordUrl).toBe("https://app.leads2b.com/#/manage-deal/opportunity/603?tab=data");
       expect(result.structuredContent.data.detail.commercial.value).toBe(20.5);
       expect(result.structuredContent.data.detail.customFields.parameters.op_name).toBe("Example title");
+    } else {
+      expect(result.structuredContent.data.detail.recordUrl).toBeUndefined();
     }
   }
 });

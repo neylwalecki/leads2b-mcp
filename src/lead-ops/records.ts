@@ -23,6 +23,7 @@ export type LeadOpsRecord = {
   technicalId: string;
   entityType: LeadOpsEntity;
   leads2bId?: string;
+  recordUrl?: string;
   sourceEndpoint: string;
   basic: {
     name?: string;
@@ -195,6 +196,7 @@ export function buildLeadOpsCandidates(input: {
 }): {
   candidates: Array<{
     technicalId: string;
+    recordUrl?: string;
     primaryEntity: {
       id?: string;
       type: LeadOpsEntity;
@@ -239,6 +241,7 @@ export function buildLeadOpsCandidates(input: {
 
     return {
       technicalId: record.technicalId,
+      recordUrl: record.recordUrl,
       primaryEntity: {
         id: record.leads2bId,
         type: record.entityType
@@ -351,6 +354,10 @@ function dealToRecord(deal: Record<string, unknown>, entity: DealEntity, include
     technicalId: `${entity}:${id ?? "unknown"}`,
     entityType: entity,
     leads2bId: id,
+    recordUrl: entity === "OPPORTUNITY" && id && /^[1-9]\d*$/.test(id)
+      && (typeof deal.id !== "number" || Number.isSafeInteger(deal.id))
+      ? `https://app.leads2b.com/#/manage-deal/opportunity/${id}?tab=data`
+      : undefined,
     sourceEndpoint: "/deals",
     basic: basicFromRecord(deal),
     commercial: commercialFromRecord(deal),

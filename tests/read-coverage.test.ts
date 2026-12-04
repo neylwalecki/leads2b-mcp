@@ -53,7 +53,7 @@ describe("bounded record search coverage", () => {
     deals(250); await connect();
     const result = await call("leads2b_find_records", { search: "250", entities: ["OPPORTUNITY"] });
     expect(result.structuredContent).toMatchObject({ ok: true, data: {
-      records: [{ leads2bId: "250" }], totalScanned: 250, matchedTotal: 1,
+      records: [{ leads2bId: "250", recordUrl: "https://app.leads2b.com/#/manage-deal/opportunity/250?tab=data" }], totalScanned: 250, matchedTotal: 1,
       coverage: { status: "complete", sources: [{ entity: "OPPORTUNITY", status: "complete", pagesFetched: 3 }] }
     } });
   });
@@ -62,7 +62,7 @@ describe("bounded record search coverage", () => {
     deals(250); await connect();
     const result = await call("leads2b_list_recent_opportunities", { limit: 1 });
     expect(result.structuredContent).toMatchObject({ data: {
-      opportunities: [{ leads2bId: "250" }], matchedTotal: 250,
+      opportunities: [{ leads2bId: "250", recordUrl: "https://app.leads2b.com/#/manage-deal/opportunity/250?tab=data" }], matchedTotal: 250,
       coverage: { status: "complete", recordsFetched: 250, pagesFetched: 3 }
     } });
   });

@@ -4,6 +4,10 @@ Mudanças ainda não distribuídas ficam em `Unreleased`. Versões publicadas es
 
 ## [Unreleased]
 
+### Adicionado
+
+- Registros normalizados e candidatos de oportunidade incluem `recordUrl` para abrir a ficha no Leads2b.
+
 ## [0.5.1] - 2026-11-16
 
 ### Corrigido

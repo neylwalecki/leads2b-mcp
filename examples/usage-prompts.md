@@ -26,6 +26,7 @@ maxPages=20 e limit=5. Informe matchedTotal, totalScanned e coverage.
 Se a cobertura estiver partial ou unknown, não conclua que o registro inexiste.
 Para o detalhe por ID, use leads2b_get_record_detail com entity="OPPORTUNITY",
 id=123 e includeAttribution=false. Preserve eventuais erros sem presumir sua causa.
+Inclua o link da oportunidade usando o recordUrl retornado no detalhe.
 ```
 
 ## Ler o histórico
