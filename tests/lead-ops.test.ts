@@ -141,6 +141,7 @@ describe("listRecentOpportunitiesFromDeals", () => {
         technicalId: "OPPORTUNITY:200",
         entityType: "OPPORTUNITY",
         leads2bId: "200",
+        recordUrl: "https://app.leads2b.com/#/manage-deal/opportunity/200?tab=data",
         basic: expect.objectContaining({
           email: "lead@example.com",
           company: "Example Industries"
@@ -198,6 +199,13 @@ describe("listRecentOpportunitiesFromDeals", () => {
 
     expect(result.opportunities.map((opportunity) => opportunity.leads2bId)).toEqual(["301"]);
     expect(result.matchedTotal).toBe(1);
+  });
+
+  it("omits the link for missing, malformed or imprecise opportunity IDs", () => {
+    const ids = [undefined, "", "1/2", 0, -1, 0.5, Number.MAX_SAFE_INTEGER + 1];
+    const result = listRecentOpportunitiesFromDeals({ response: ids.map(id => ({ id })) });
+    expect(result.opportunities).toHaveLength(ids.length);
+    for (const record of result.opportunities) expect(record.recordUrl).toBeUndefined();
   });
 });
 
@@ -266,6 +274,7 @@ describe("buildLeadOpsCandidates", () => {
           id: "200",
           type: "OPPORTUNITY"
         },
+        recordUrl: "https://app.leads2b.com/#/manage-deal/opportunity/200?tab=data",
         lead: expect.objectContaining({
           email: "lead@example.com",
           company: "Example Industries"

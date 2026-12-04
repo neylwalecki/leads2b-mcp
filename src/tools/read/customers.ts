@@ -5,6 +5,7 @@ import { errorResult, okResult } from "../result.js";
 import { EntityIdSchema } from "../../crud/schemas.js";
 import { IdSchema, ReadDeps } from "./shared.js";
 import { readErrorResult } from "./failure.js";
+import { opportunityRecordUrl } from "../../lead-ops/records.js";
 
 export function registerCustomerTools(server: McpServer, deps: ReadDeps): void {
   server.registerTool("leads2b_list_team_users", {
@@ -32,8 +33,13 @@ export function registerCustomerTools(server: McpServer, deps: ReadDeps): void {
       description: "Lê o registro integral pela API v1. Endpoint interno observado no aplicativo, sujeito a mudanças.",
       inputSchema: { id: EntityIdSchema }, annotations: { readOnlyHint: true }
     }, async ({ id }) => {
-      try { return okResult({ ok: true, data: await tool.read(id), source: { api: "v1", endpoint: tool.path, stability: "observed" } }); }
-      catch (error) {
+      try {
+        const data = await tool.read(id);
+        const rows = tool.name === "leads2b_get_opportunity" && data && typeof data === "object"
+          && "opportunity_data" in data ? data.opportunity_data : undefined;
+        const recordUrl = Array.isArray(rows) && rows.length === 1 ? opportunityRecordUrl(rows[0]?.id, id) : undefined;
+        return okResult({ ok: true, data, ...(recordUrl && { recordUrl }), source: { api: "v1", endpoint: tool.path, stability: "observed" } });
+      } catch (error) {
         return tool.name === "leads2b_get_opportunity"
           ? readErrorResult(error, { api: "v1", method: "GET", endpoint: `/opportunity/index/${id}`, entity: "OPPORTUNITY", id })
           : errorResult(error);

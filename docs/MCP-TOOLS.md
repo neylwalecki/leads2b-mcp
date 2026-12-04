@@ -108,7 +108,7 @@ O health testa `GET v1 /user/logged/` em `apis.v1`, o diretório `GET v2 /users`
 | `leads2b_get_customer_v1` | v1 | Consulta `/customer/index/{id}`. |
 | `leads2b_list_contacts` | v1 | Contatos vinculados a `customerId`. |
 | `leads2b_get_contact` | v1 | Detalhe integral por ID. |
-| `leads2b_get_opportunity` | v1 | Detalhe integral por ID, sem depender da janela de uma listagem. |
+| `leads2b_get_opportunity` | v1 | Retorna o detalhe integral em `data`. Inclui `recordUrl` ao lado de `data` quando a resposta identifica uma única oportunidade com o ID solicitado. |
 | `leads2b_get_lead_detail` | v1 | Consulta `/lead/index/{id}/defaultLead`. |
 
 ### Volume da busca v2
@@ -186,6 +186,8 @@ Ferramentas de coleta e busca para automações, planilhas e relatórios.
 | `leads2b_list_recent_opportunities` | v2/local | Lista `/deals?entity=OPPORTUNITY` e aplica filtros locais por data, status, funil, etapa, responsável e texto. |
 | `leads2b_get_record_detail` | v1/v2/local | Retorna detalhe normalizado de `CUSTOMER`, `LEAD`, `CONTACT` ou `OPPORTUNITY`; inclui atribuição quando disponível. |
 | `leads2b_get_lead_ops_candidates` | v1/v2/local | Retorna candidatos com dados básicos, comerciais, atribuição, duplicidades, campos ausentes e warnings. |
+
+Nas respostas dessas ferramentas, cada registro normalizado ou candidato de `OPPORTUNITY` com ID inteiro positivo válido inclui `recordUrl`. O link abre a aba de dados da oportunidade e exige acesso à conta correspondente. A rota da interface é observada e pode mudar. A montagem do link usa o ID retornado pela API e dispensa uma consulta adicional.
 
 ### Limites da busca e das oportunidades recentes
 
