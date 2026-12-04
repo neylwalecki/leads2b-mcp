@@ -108,7 +108,7 @@ O health testa `GET v1 /user/logged/` em `apis.v1`, o diretório `GET v2 /users`
 | `leads2b_get_customer_v1` | v1 | Consulta `/customer/index/{id}`. |
 | `leads2b_list_contacts` | v1 | Contatos vinculados a `customerId`. |
 | `leads2b_get_contact` | v1 | Detalhe integral por ID. |
-| `leads2b_get_opportunity` | v1 | Detalhe integral por ID, sem depender da janela de uma listagem. |
+| `leads2b_get_opportunity` | v1 | Retorna o detalhe integral em `data`. Inclui `recordUrl` ao lado de `data` quando a resposta identifica uma única oportunidade com o ID solicitado. |
 | `leads2b_get_lead_detail` | v1 | Consulta `/lead/index/{id}/defaultLead`. |
 
 ### Volume da busca v2

@@ -4,9 +4,16 @@ Mudanças ainda não distribuídas ficam em `Unreleased`. Versões publicadas es
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-04
+
 ### Adicionado
 
 - Registros normalizados e candidatos de oportunidade incluem `recordUrl` para abrir a ficha no Leads2b.
+- A consulta direta `leads2b_get_opportunity` retorna o link ao lado de `data` quando o ID da ficha confere com o solicitado.
+
+### Segurança
+
+- Dependência de produção `cross-spawn` atualizada de 7.0.6 para 7.1.2, com correções para execução de comandos no Windows.
 
 ## [0.5.1] - 2026-11-16
 

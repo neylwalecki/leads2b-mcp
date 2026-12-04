@@ -10,6 +10,7 @@ export type ToolSource = {
 export type ToolPayload<T> = {
   ok: true;
   data: T;
+  recordUrl?: string;
   summary?: string;
   warnings?: string[];
   source: ToolSource;

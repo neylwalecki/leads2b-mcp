@@ -347,6 +347,14 @@ function customerToRecord(customer: Record<string, unknown>, includeRaw: boolean
   };
 }
 
+export function opportunityRecordUrl(rawId: unknown, expectedId?: string | number): string | undefined {
+  if (typeof rawId === "number" && !Number.isSafeInteger(rawId)) return undefined;
+  const id = firstString(rawId);
+  if (!id || !/^[1-9]\d*$/.test(id)) return undefined;
+  if (expectedId !== undefined && id !== String(expectedId)) return undefined;
+  return `https://app.leads2b.com/#/manage-deal/opportunity/${id}?tab=data`;
+}
+
 function dealToRecord(deal: Record<string, unknown>, entity: DealEntity, includeRaw: boolean): LeadOpsRecord {
   const id = firstString(deal.id);
 
@@ -354,10 +362,7 @@ function dealToRecord(deal: Record<string, unknown>, entity: DealEntity, include
     technicalId: `${entity}:${id ?? "unknown"}`,
     entityType: entity,
     leads2bId: id,
-    recordUrl: entity === "OPPORTUNITY" && id && /^[1-9]\d*$/.test(id)
-      && (typeof deal.id !== "number" || Number.isSafeInteger(deal.id))
-      ? `https://app.leads2b.com/#/manage-deal/opportunity/${id}?tab=data`
-      : undefined,
+    recordUrl: entity === "OPPORTUNITY" ? opportunityRecordUrl(deal.id) : undefined,
     sourceEndpoint: "/deals",
     basic: basicFromRecord(deal),
     commercial: commercialFromRecord(deal),

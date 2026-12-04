@@ -27,6 +27,8 @@ Se a cobertura estiver partial ou unknown, não conclua que o registro inexiste.
 Para o detalhe por ID, use leads2b_get_record_detail com entity="OPPORTUNITY",
 id=123 e includeAttribution=false. Preserve eventuais erros sem presumir sua causa.
 Inclua o link da oportunidade usando o recordUrl retornado no detalhe.
+Para obter a resposta integral da API, consulte leads2b_get_opportunity com id=123.
+Use o recordUrl ao lado de data quando disponível.
 ```
 
 ## Ler o histórico

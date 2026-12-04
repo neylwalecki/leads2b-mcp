@@ -78,6 +78,32 @@ describe("commercial read failures", () => {
   });
 });
 
+it.each([
+  { rows: [{ id: "123", name: "Example" }], linked: true },
+  { rows: [{ id: 123 }], linked: true },
+  { rows: [{ id: "124" }], linked: false },
+  { rows: [{ id: 123 }, { id: 124 }], linked: false },
+  { rows: [{}], linked: false },
+  { rows: [], linked: false },
+  { rows: null, linked: false }
+])("links only a confirmed direct opportunity and preserves its native response (%#)", async ({ rows, linked }) => {
+  const data = { opportunity_data: rows, extra: { preserved: true } };
+  let reads = 0;
+  globalThis.fetch = async () => {
+    reads++;
+    return Response.json(data);
+  };
+  await connect();
+  const result = await client.callTool({ name: "leads2b_get_opportunity", arguments: { id: 123 } });
+  expect(result.structuredContent).toHaveProperty("data", data);
+  if (linked) {
+    expect(result.structuredContent).toHaveProperty("recordUrl", "https://app.leads2b.com/#/manage-deal/opportunity/123?tab=data");
+  } else {
+    expect(result.structuredContent).not.toHaveProperty("recordUrl");
+  }
+  expect(reads).toBe(1);
+});
+
 // A repeated, unordered, overlong or empty page is evidence only of that response.
 // Silently deduplicating/sorting it or declaring completeness must fail here.
 it.each([page, [page[0], page[0]], [...page].reverse(), []].map(response => ({ response })))("preserves the history page without inferring order, uniqueness or completeness (%#)", async ({ response }) => {

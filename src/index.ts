@@ -32,7 +32,7 @@ const v2 = new Leads2bV2Client(
 
 const server = new McpServer({
   name: "leads2b-mcp",
-  version: "0.5.1"
+  version: "0.6.0"
 });
 
 registerHealthTool(server, { config, v1, v2 });
